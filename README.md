@@ -1,23 +1,24 @@
 # IPC Project - YOLOv5 & Shared Memory
 
-This project performs object detection using C++ and Python via Shared Memory.
+This project performs object detection using **C** and Python via Shared Memory.
 
 ## Overview
 
-1. **Producer (C++)**: 
-   - Reads image or webcam.
-   - Runs YOLOv5 object detection.
-   - Writes processed frame to Shared Memory.
+1.  **Producer (C-Style)**:
+    *   File: `producer_windows.c`
+    *   Reads image or webcam.
+    *   Runs YOLOv5 object detection.
+    *   Writes processed frame to Shared Memory.
 
-2. **Consumer (Python)**:
-   - Reads frame from Shared Memory.
-   - Displays the result in a window.
+2.  **Consumer (Python)**:
+    *   Reads frame from Shared Memory.
+    *   Displays the result in a window.
 
 ## How It Works (Flowchart)
 
 ```mermaid
 flowchart TD
-    subgraph PRODUCER ["C++ PRODUCER"]
+    subgraph PRODUCER ["C PRODUCER"]
         P1[Capture Image/Webcam] --> P2[YOLOv5 Inference]
         P2 --> P3[Draw Bounding Boxes]
         P3 --> P4{Wait: Flag == 0}
@@ -47,25 +48,25 @@ flowchart TD
 
 ## How to Run
 
-### Step 1: Compile Producer (C++)
-You need to compile `producer_windows.cpp`.
-*   **Compiler**: Visual Studio or MinGW (g++).
-*   **Requirement**: OpenCV libraries must be linked.
+### Step 1: Compile Producer
+Use a C++ compiler (Visual Studio or MinGW) because OpenCV libraries are C++.
+The code usage is standard C (`printf`, `structs`, etc).
+
+```cmd
+g++ -x c++ producer_windows.c -o producer_windows.exe `pkg-config --cflags --libs opencv4`
+```
 
 ### Step 2: Run Producer
-Execute the compiled file:
 ```cmd
 producer_windows.exe
 ```
-*Select option 1 for Webcam or 2 for Image File.*
 
-### Step 3: Run Consumer (Python)
-In a separate terminal:
+### Step 3: Run Consumer
 ```cmd
 python consumer_windows.py
 ```
 
 ## Requirements
-*   **C++**: OpenCV installed.
-*   **Python**: `pip install opencv-python numpy`
-*   **Model**: `yolov5s.onnx` must be in the same folder.
+*   **Compiler**: C++ compiler (required for OpenCV linkage).
+*   **Python**: `pip install opencv-python numpy`.
+*   **Model**: `yolov5s.onnx`.
